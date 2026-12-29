@@ -57,7 +57,7 @@ footer p { max-width: none; }
 .plate { background: #fff; color: #171717; font-weight: 800; font-variant-numeric: tabular-nums; }
 
 /* Home: the safety board */
-.home main { display: grid; place-items: center; padding-block: 24px 72px; }
+.home main { display: grid; place-items: center; align-content: center; gap: 28px; padding-block: 24px 72px; }
 .board { position: relative; display: grid; justify-items: center; gap: 32px; width: min(40rem, 100%); padding: 56px 40px 48px; background: var(--green); color: #fff; border-radius: 16px; }
 .board::before { content: ''; position: absolute; inset: 8px; border: 2px solid #fff; border-radius: 8px; pointer-events: none; }
 .board::after { content: ''; position: absolute; inset: 20px; pointer-events: none; --screw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='6' fill='%23c9d1cd'/%3E%3Cpath d='M3 8.5 9 3.5' stroke='%23004226' stroke-width='1.5'/%3E%3C/svg%3E"); background: var(--screw) 0 0, var(--screw) 100% 0, var(--screw) 0 100%, var(--screw) 100% 100%; background-size: 12px 12px; background-repeat: no-repeat; }
@@ -66,6 +66,14 @@ footer p { max-width: none; }
 .digits .plate { position: relative; transform-origin: 50% 18px; display: grid; place-items: center; min-width: 152px; height: 196px; padding: 36px 12px 0; font-size: 10rem; line-height: 1; border-radius: 6px; box-shadow: 0 2px 0 #004226; }
 .digits .plate::before { content: ''; position: absolute; top: 12px; inset-inline: 32px; height: 12px; background: radial-gradient(circle closest-side, var(--green) 92%, transparent) left / 12px 12px no-repeat, radial-gradient(circle closest-side, var(--green) 92%, transparent) right / 12px 12px no-repeat; }
 .caption { font-size: 1.625rem; line-height: 1.25; letter-spacing: 0; text-align: center; }
+
+/* Home: countdown to the new year */
+.countdown { display: flex; gap: 20px; }
+.countdown > span { display: grid; justify-items: center; gap: 12px; }
+.countdown .digits { gap: 4px; }
+.countdown .digits .plate { min-width: 56px; height: 84px; padding: 20px 4px 0; font-size: 3.75rem; border-radius: 4px; transform-origin: 50% 10px; }
+.countdown .digits .plate::before { top: 8px; inset-inline: 12px; height: 4px; background-size: 4px 4px; }
+.notice { color: var(--second); text-align: center; }
 
 /* Incidents: filters */
 .filters { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 12px; padding-top: 40px; }
@@ -137,6 +145,10 @@ footer p { max-width: none; }
   .digits .plate { min-width: 112px; height: 144px; padding: 28px 8px 0; font-size: 7rem; }
   .digits .plate::before { inset-inline: 24px; }
   .caption { font-size: 1.25rem; }
+  .countdown { gap: 12px; font-size: .875rem; }
+  .countdown .digits { gap: 3px; }
+  .countdown .digits .plate { min-width: 33px; height: 56px; padding: 16px 2px 0; font-size: 2.25rem; }
+  .countdown .digits .plate::before { top: 6px; inset-inline: 7px; }
   .filters { padding-top: 24px; }
   .chart { grid-column: 1 / -1; }
   .column { font-size: .75rem; grid-template-rows: 24px 144px 32px; }

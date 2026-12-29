@@ -20,44 +20,13 @@
 <div class="board">
 <p class="motto">Security first</p>
 <p class="digits" id="days"><span class="plate">–</span></p>
-<h1 class="caption" id="caption">Counting starts on 1 January 2027</h1>
+<h1 class="caption" id="caption">days since the last security incident</h1>
 </div>
+<p class="notice" id="notice" hidden></p>
 </main>
 <footer class="wrap">
 <p>Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT, on <a href="https://github.com/costaruitiago/yasi.fyi">GitHub</a>.</p>
 </footer>
-<script type="module">
-const box = document.getElementById('days');
-const caption = document.getElementById('caption');
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const show = (text) => box.replaceChildren(...String(text).split('').map((digit) => {
-  const plate = document.createElement('span');
-  plate.className = 'plate';
-  plate.textContent = digit;
-  return plate;
-}));
-const move = (frames, duration) => still ? [] : Promise.all([...box.children].map((plate) =>
-  plate.animate(frames, { duration, easing: 'ease-out' }).finished));
-// A new plate flips down from its holes, like the numbers on a real sign.
-const flip = () => move([{ transform: 'perspective(600px) rotateX(-90deg)' }, { transform: 'perspective(600px) rotateX(0)' }], 220);
-const swing = () => move([-7, 5, -3, 1.5, 0].map((angle) => ({ transform: `rotate(${angle}deg)` })), 1100);
-
-const incidents = await (await fetch('incidents.json')).json();
-const last = incidents.map((i) => i.disclosed).sort().at(-1);
-if (last) {
-  const now = new Date();
-  const days = Math.max(0, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.parse(last)) / 86_400_000));
-  caption.textContent = `${days === 1 ? 'day' : 'days'} since the last security incident`;
-  // Counts up to today's number. On day 0 it gets to 3, then someone has to reset it.
-  const steps = days ? Array.from({ length: Math.min(days, 6) }, (_, n) => days - Math.min(days, 6) + n + 1) : [1, 2, 3, 0];
-  for (const step of still ? [days] : steps) {
-    show(step);
-    await flip();
-    if (step !== days) await new Promise((done) => setTimeout(done, 130));
-  }
-}
-await swing();
-</script>
+<script type="module" src="home.js"></script>
 </body>
 </html>
