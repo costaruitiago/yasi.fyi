@@ -63,7 +63,7 @@ footer p { max-width: none; }
 .board::after { content: ''; position: absolute; inset: 20px; pointer-events: none; --screw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='6' fill='%23c9d1cd'/%3E%3Cpath d='M3 8.5 9 3.5' stroke='%23004226' stroke-width='1.5'/%3E%3C/svg%3E"); background: var(--screw) 0 0, var(--screw) 100% 0, var(--screw) 0 100%, var(--screw) 100% 100%; background-size: 12px 12px; background-repeat: no-repeat; }
 .motto { font-weight: 800; font-size: 2.25rem; line-height: 1; }
 .digits { display: flex; gap: 8px; }
-.digits .plate { position: relative; display: grid; place-items: center; min-width: 152px; height: 196px; padding: 36px 12px 0; font-size: 10rem; line-height: 1; border-radius: 6px; box-shadow: 0 2px 0 #004226; }
+.digits .plate { position: relative; transform-origin: 50% 18px; display: grid; place-items: center; min-width: 152px; height: 196px; padding: 36px 12px 0; font-size: 10rem; line-height: 1; border-radius: 6px; box-shadow: 0 2px 0 #004226; }
 .digits .plate::before { content: ''; position: absolute; top: 12px; inset-inline: 32px; height: 12px; background: radial-gradient(circle closest-side, var(--green) 92%, transparent) left / 12px 12px no-repeat, radial-gradient(circle closest-side, var(--green) 92%, transparent) right / 12px 12px no-repeat; }
 .caption { font-size: 1.625rem; line-height: 1.25; letter-spacing: 0; text-align: center; }
 
