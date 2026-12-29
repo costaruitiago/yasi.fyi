@@ -6,7 +6,6 @@
 <title>YASI: yet another security incident</title>
 <meta name="description" content="An open database of publicly disclosed security incidents in 2027, by country, industry, type and date.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="YASI incidents" href="feed.xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
@@ -25,7 +24,7 @@
 </div>
 </main>
 <footer class="wrap">
-<p>Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT, on <a href="https://github.com/costaruitiago/yasi.fyi">GitHub</a>. New incidents by <a href="feed.xml">RSS</a>.</p>
+<p>Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT, on <a href="https://github.com/costaruitiago/yasi.fyi">GitHub</a>.</p>
 </footer>
 <script type="module">
 const incidents = await (await fetch('incidents.json')).json();

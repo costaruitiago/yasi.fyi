@@ -1,4 +1,4 @@
-// Puts an approved issue into incidents.json and feed.xml.
+// Puts an approved issue into incidents.json.
 // Issue text is untrusted: it is only parsed here and never reaches a shell.
 import fs from 'node:fs';
 
@@ -84,12 +84,4 @@ if (problems.length) {
 }
 
 fs.writeFileSync('incidents.json', JSON.stringify(incidents, null, 2) + '\n');
-
-const xml = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-const items = incidents.toSorted((a, b) => b.disclosed.localeCompare(a.disclosed) || b.id.localeCompare(a.id)).slice(0, 50).map((i) => {
-  const link = `https://yasi.fyi/incident.html?id=${i.id}`;
-  return `<item><title>${xml(i.title)}</title><link>${link}</link><guid>${link}</guid><pubDate>${new Date(i.disclosed).toUTCString()}</pubDate><description>${xml(i.summary)}</description></item>\n`;
-});
-const feed = fs.readFileSync('feed.xml', 'utf8').replace(/<item>[\s\S]*<\/item>\n/, '');
-fs.writeFileSync('feed.xml', feed.replace('</channel>', () => `${items.join('')}</channel>`));
 fs.appendFileSync(process.env.GITHUB_OUTPUT, `id=${incident.id}\n`);
