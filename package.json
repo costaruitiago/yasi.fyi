@@ -1,0 +1,16 @@
+{
+  "name": "yasi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/validate.mjs && node scripts/export.mjs && node site/build.mjs",
+    "dev": "npm run build && node site/serve.mjs",
+    "forms": "node scripts/make-forms.mjs",
+    "collect:sec": "node scripts/collect-sec.mjs"
+  }
+}

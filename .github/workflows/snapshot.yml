@@ -1,0 +1,26 @@
+name: Monthly snapshot
+on:
+  schedule:
+    - cron: '30 3 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm run validate
+      - run: node scripts/export.mjs
+      - run: |
+          tag="data-$(date -u +%Y-%m-%d)"
+          gh release create "$tag" --title "Data snapshot ${tag#data-}" \
+            --notes "YASI database as of this date. Licence: CC BY 4.0, credit \"YASI (https://yasi.fyi)\"." \
+            dist/data/incidents.csv dist/data/incidents.json dist/data/incidents.sqlite
+        env:
+          GH_TOKEN: ${{ github.token }}
