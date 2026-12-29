@@ -86,7 +86,7 @@ test('duplicates match on victim name or source', () => {
 
 test('issue forms on disk match the schema', () => {
   for (const [file, content] of Object.entries(forms)) {
-    assert.equal(fs.readFileSync(`.github/ISSUE_TEMPLATE/${file}`, 'utf8'), render(content), `${file}: run npm run forms`);
+    assert.equal(fs.readFileSync(`.github/ISSUE_TEMPLATE/${file}`, 'utf8'), render(content), `${file}: run node scripts/make-forms.mjs`);
   }
 });
 

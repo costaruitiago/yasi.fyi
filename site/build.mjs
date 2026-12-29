@@ -1,4 +1,6 @@
-// Writes the whole site to dist/. Run scripts/export.mjs first for the downloads.
+// Checks the data, then writes the downloads and the whole site to dist/.
+import '../scripts/validate.mjs';
+import '../scripts/export.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { countries, industries, loadIncidents, statuses, types } from '../scripts/lib.mjs';

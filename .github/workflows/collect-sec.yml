@@ -23,8 +23,8 @@ jobs:
         with:
           node-version: 24
       - run: gh pr list --state all --limit 10000 --json state,headRefName --jq '.[] | [.state, .headRefName] | @tsv' > "$RUNNER_TEMP/prs.tsv"
-      - run: npm run collect:sec
+      - run: node scripts/collect-sec.mjs
         env:
           YASI_PRS: ${{ runner.temp }}/prs.tsv
-      - run: npm run validate
+      - run: node scripts/validate.mjs
       - run: scripts/open-prs.sh

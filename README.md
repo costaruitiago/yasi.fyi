@@ -28,12 +28,12 @@ A bot checks the fields and comments on the issue. When a maintainer approves it
 Needs Node 24 or newer and nothing else: there are no packages to install.
 
 ```bash
-npm run dev       # site with the real data
-npm test
-npm run build
+node site/serve.mjs   # build, then open http://localhost:4321
+node site/build.mjs   # check the data and build only
+node --test
 ```
 
-After changing an industry, type or status in the schema, run `npm run forms` to update the issue forms.
+After changing an industry, type or status in the schema, run `node scripts/make-forms.mjs` to update the issue forms.
 
 ## Maintaining
 

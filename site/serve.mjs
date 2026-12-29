@@ -1,4 +1,5 @@
-// Serves dist/ on this computer, for development.
+// Builds the site and serves it on this computer, for development.
+import './build.mjs';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';

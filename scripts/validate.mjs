@@ -19,4 +19,4 @@ for (const { file, incident } of entries) {
   }
 }
 console.log(`${entries.length} incidents checked, ${failed} invalid`);
-process.exitCode = failed ? 1 : 0;
+if (failed) process.exit(1);
