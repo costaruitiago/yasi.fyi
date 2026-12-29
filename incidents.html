@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security incidents 2027, YASI</title>
+<meta name="description" content="Search and filter publicly disclosed security incidents of 2027 by country, industry, type and status.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="YASI incidents" href="feed.xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+<a class="name" href="./">yasi.fyi</a>
+<a href="incidents.html">Incidents</a>
+<a href="about.html#data">Data</a>
+<a href="about.html">About</a>
+<a class="button" href="https://github.com/costaruitiago/yasi.fyi/issues/new?template=new-incident.yml">Report<span class="long">&nbsp;an incident</span></a>
+</header>
+<main class="wrap">
+<div class="stack">
+<h1>Yet another security incident</h1>
+<p class="lede">A public record of the security incidents disclosed in 2027, each with its source. Free to download and reuse.</p>
+</div>
+<section class="stack" id="empty" hidden>
+<h2>No incidents yet</h2>
+<p>The first ones appear here as soon as they are disclosed and reviewed. Know of one? <a href="https://github.com/costaruitiago/yasi.fyi/issues/new?template=new-incident.yml">Report&nbsp;it</a>.</p>
+</section>
+<div id="explorer" hidden>
+<form class="filters" id="filters" role="search">
+<label class="search">Search<input type="search" name="q" autocomplete="off"></label>
+<label>Country<select name="country"><option value="">All</option></select></label>
+<label>Industry<select name="industry"><option value="">All</option></select></label>
+<label>Type<select name="type"><option value="">All</option></select></label>
+<label>Status<select name="status"><option value="">All</option></select></label>
+<input type="hidden" name="month">
+</form>
+<p class="count" aria-live="polite"><span id="count"></span> <button type="button" id="clear">Clear filters</button></p>
+<section class="charts">
+<div class="chart months"><h2>Disclosed per month</h2><div data-chart="month"></div></div>
+<div class="chart"><h2>Country</h2><div data-chart="country"></div><p class="note">An incident in two countries counts once in each.</p></div>
+<div class="chart"><h2>Industry</h2><div data-chart="industry"></div></div>
+<div class="chart"><h2>Type</h2><div data-chart="type"></div></div>
+</section>
+<table class="list" id="results">
+<thead><tr><th scope="col">Disclosed</th><th scope="col">Incident</th><th scope="col">Country</th><th scope="col">Industry</th><th scope="col">Type</th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="more"><button type="button" id="more" class="button quiet">Show 100 more</button></p>
+</div>
+<noscript><p>This page needs JavaScript. The data is also in <a href="incidents.json">incidents.json</a>.</p></noscript>
+</main>
+<footer class="wrap">
+<p>Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT, on <a href="https://github.com/costaruitiago/yasi.fyi">GitHub</a>. New incidents by <a href="feed.xml">RSS</a>.</p>
+</footer>
+<script type="module" src="incidents.js"></script>
+</body>
+</html>

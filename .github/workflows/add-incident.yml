@@ -1,0 +1,41 @@
+name: Add approved incident
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+  pages: write
+concurrency:
+  group: add-incident
+  queue: max
+jobs:
+  add:
+    # Only people with triage access or higher can add labels.
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - id: add
+        run: node .github/scripts/add-incident.mjs
+      - env:
+          ID: ${{ steps.add.outputs.id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add or update $ID" incidents.json feed.xml
+          git push
+          # GitHub does not rebuild Pages for commits made by an Action, so ask for it.
+          gh api -X POST "repos/$GH_REPO/pages/builds"
+          gh issue close "$NUMBER" --comment "Published as https://yasi.fyi/incident.html?id=$ID"
+      - if: failure()
+        run: |
+          [ -f "$RUNNER_TEMP/comment.md" ] || echo "Something failed, see the Actions tab." > "$RUNNER_TEMP/comment.md"
+          gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/comment.md"
+          gh issue edit "$NUMBER" --remove-label approved

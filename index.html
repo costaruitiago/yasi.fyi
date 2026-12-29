@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YASI: yet another security incident</title>
+<meta name="description" content="An open database of publicly disclosed security incidents in 2027, by country, industry, type and date.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="YASI incidents" href="feed.xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<header class="wrap top">
+<a class="name" href="./">yasi.fyi</a>
+<a href="incidents.html">Incidents</a>
+<a href="about.html#data">Data</a>
+<a href="about.html">About</a>
+<a class="button" href="https://github.com/costaruitiago/yasi.fyi/issues/new?template=new-incident.yml">Report<span class="long">&nbsp;an incident</span></a>
+</header>
+<main class="wrap">
+<div class="board">
+<p class="motto">Security first</p>
+<p class="digits" id="days"><span class="plate">–</span></p>
+<h1 class="caption" id="caption">Counting starts on 1 January 2027</h1>
+</div>
+</main>
+<footer class="wrap">
+<p>Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT, on <a href="https://github.com/costaruitiago/yasi.fyi">GitHub</a>. New incidents by <a href="feed.xml">RSS</a>.</p>
+</footer>
+<script type="module">
+const incidents = await (await fetch('incidents.json')).json();
+const last = incidents.map((i) => i.disclosed).sort().at(-1);
+if (last) {
+  const now = new Date();
+  const days = Math.max(0, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.parse(last)) / 86_400_000));
+  document.getElementById('days').replaceChildren(...String(days).split('').map((digit) => {
+    const plate = document.createElement('span');
+    plate.className = 'plate';
+    plate.textContent = digit;
+    return plate;
+  }));
+  document.getElementById('caption').textContent = `${days === 1 ? 'day' : 'days'} since the last security incident`;
+}
+</script>
+</body>
+</html>

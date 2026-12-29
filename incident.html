@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident, YASI</title>
+<meta name="description" content="A publicly disclosed security incident, with its sources.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="YASI incidents" href="feed.xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+<a class="name" href="./">yasi.fyi</a>
+<a href="incidents.html">Incidents</a>
+<a href="about.html#data">Data</a>
+<a href="about.html">About</a>
+<a class="button" href="https://github.com/costaruitiago/yasi.fyi/issues/new?template=new-incident.yml">Report<span class="long">&nbsp;an incident</span></a>
+</header>
+<main class="wrap">
+<article class="stack record" id="record" hidden>
+<p class="plate" id="id"></p>
+<h1 id="title"></h1>
+<p class="summary" id="summary"></p>
+<dl id="facts"></dl>
+<h2>Sources</h2>
+<ul id="sources"></ul>
+<p><a class="button quiet" id="update">Suggest an update</a></p>
+</article>
+<div class="stack" id="missing" hidden>
+<h1>Incident not found</h1>
+<p><a href="incidents.html">Go to all incidents</a></p>
+</div>
+</main>
+<footer class="wrap">
+<p>Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT, on <a href="https://github.com/costaruitiago/yasi.fyi">GitHub</a>. New incidents by <a href="feed.xml">RSS</a>.</p>
+</footer>
+<script type="module" src="incident.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About YASI</title>
+<meta name="description" content="What YASI counts as a security incident, where the data comes from, how to download it, and what it misses.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="YASI incidents" href="feed.xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+<a class="name" href="./">yasi.fyi</a>
+<a href="incidents.html">Incidents</a>
+<a href="about.html#data">Data</a>
+<a href="about.html">About</a>
+<a class="button" href="https://github.com/costaruitiago/yasi.fyi/issues/new?template=new-incident.yml">Report<span class="long">&nbsp;an incident</span></a>
+</header>
+<main class="wrap">
+<div class="stack">
+<h1>About</h1>
+<p>YASI means yet another security incident. Anyone can <a href="https://github.com/costaruitiago/yasi.fyi/issues/new?template=new-incident.yml">report an incident</a> or suggest an update through a GitHub issue. Cybersecurity filings at the US Securities and Exchange Commission are collected automatically. A person checks every record before it is published.</p>
+<h2 id="data">Download the data</h2>
+<p><a class="button quiet" href="incidents.json" download>JSON</a> <button class="button quiet" type="button" id="csv">CSV</button></p>
+<p>Use it for anything, including commercial work, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The one condition is credit: <code>YASI (https://yasi.fyi), CC BY 4.0</code></p>
+<h2>What counts</h2>
+<p>An incident belongs to the year it was first made public, even if it started earlier. It needs at least one public source. An incident that hit several countries counts once in the total and once in each country.</p>
+<h2>Confirmed, claimed, disputed</h2>
+<p>Confirmed means the victim or an authority said it happened. Claimed means only the attacker or a third party said so. Disputed means the victim denies it.</p>
+<h2>What is missing</h2>
+<p>Most incidents are never made public. Countries and industries with strict disclosure rules look worse here than those without, and the US is overrepresented because its filings are collected automatically. Do not read the counts as a ranking of who is safest.</p>
+<h2>Never included</h2>
+<p>Leaked data, links to leaked data, and personal data. If a record is wrong, use the “Suggest an update” button on its page.</p>
+</div>
+</main>
+<footer class="wrap">
+<p>Data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT, on <a href="https://github.com/costaruitiago/yasi.fyi">GitHub</a>. New incidents by <a href="feed.xml">RSS</a>.</p>
+</footer>
+<script type="module">
+document.getElementById('csv').onclick = async () => {
+  const incidents = await (await fetch('incidents.json')).json();
+  const columns = ['id', 'title', 'victim', 'countries', 'industry', 'type', 'status', 'disclosed', 'occurred', 'discovered', 'affected', 'attacker', 'summary', 'sources', 'added', 'updated'];
+  const cell = (value) => `"${String([value ?? ''].flat().join(' ')).replaceAll('"', '""')}"`;
+  const rows = [columns, ...incidents.map((i) => columns.map((c) => i[c]))];
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
+  link.download = 'incidents.csv';
+  link.click();
+};
+</script>
+</body>
+</html>
